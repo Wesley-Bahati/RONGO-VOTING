@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#1e3a8a">
+    <title>Student Portal | Rongo Electoral Commission</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body class="student-page">
+    <main class="student-shell">
+      <div class="brand student-brand">
+        <img class="brand-logo" src="/assets/logo-ru.png" alt="Rongo University">
+      </div>
+      <section class="student-card" aria-labelledby="student-title">
+        <div class="student-heading">
+          <div class="eyebrow">RONGO UNIVERSITY</div>
+          <h1 id="student-title">Student portal</h1>
+          <p class="subtitle">Sign in with your student ID and password to verify your eligibility and vote.</p>
+        </div>
+        <div id="auth-view">
+          <section id="login-panel" class="auth-panel">
+            <form id="login-form">
+              <div class="form-field"><label for="login-id">Student ID</label><input class="form-control" id="login-id" name="studentId" autocomplete="username" placeholder="e.g. RU2021001" required></div>
+              <div class="form-field"><label for="login-password">Password</label><div class="password-wrap"><input class="form-control" id="login-password" name="password" type="password" autocomplete="current-password" aria-describedby="initial-password-hint" required><button class="password-toggle" type="button" data-toggle-password="login-password" aria-label="Show password">Show</button></div><span class="hint" id="initial-password-hint">First-time sign-in password: student</span></div>
+              <button class="button button-primary auth-submit" type="submit">Log in</button>
+            </form>
+          </section>
+          <div id="auth-message" class="auth-message" role="status" aria-live="polite" hidden></div>
+        </div>
+        <section id="student-password-panel" class="auth-panel" hidden>
+          <h2>Choose a new password</h2>
+          <p class="subtitle">Set a personal password before accessing your student account.</p>
+          <form id="student-password-form">
+            <div class="form-field"><label for="new-student-password">New password</label><div class="password-wrap"><input class="form-control" id="new-student-password" name="password" type="password" autocomplete="new-password" minlength="10" maxlength="128" required><button class="password-toggle" type="button" data-toggle-password="new-student-password" aria-label="Show password">Show</button></div><span class="hint">Minimum 10 characters</span></div>
+            <div class="form-field"><label for="confirm-student-password">Confirm new password</label><div class="password-wrap"><input class="form-control" id="confirm-student-password" name="confirmation" type="password" autocomplete="new-password" minlength="10" maxlength="128" required><button class="password-toggle" type="button" data-toggle-password="confirm-student-password" aria-label="Show password">Show</button></div></div>
+            <button class="button button-primary auth-submit" type="submit">Save new password</button>
+          </form>
+          <div id="student-password-message" class="auth-message" role="status" aria-live="polite" hidden></div>
+        </section>
+        <section id="student-home" class="student-home" hidden>
+          <div class="student-success-icon" aria-hidden="true">✓</div>
+          <div class="eyebrow">ACCOUNT VERIFIED</div>
+          <h2 id="welcome-name">Welcome</h2>
+          <p class="subtitle">Your student account is verified for this election.</p>
+          <div id="home-message" class="auth-message" role="status" aria-live="polite" hidden></div>
+          <dl class="student-details">
+            <div><dt>Student ID</dt><dd id="welcome-id"></dd></div>
+            <div><dt>University email</dt><dd id="welcome-email"></dd></div>
+            <div><dt>School &amp; year</dt><dd id="welcome-school"></dd></div>
+          </dl>
+          <section class="student-election" aria-labelledby="student-election-title">
+            <div class="student-election-heading">
+              <div><div class="eyebrow">STUDENT ELECTION</div><h2 id="student-election-title">Your ballot</h2></div>
+              <span id="election-status" class="status-pill status-closed">Loading</span>
+            </div>
+            <p id="election-description" class="subtitle">Loading the current election.</p>
+            <div id="student-ballot"></div>
+          </section>
+          <section id="student-results-section" class="student-election" hidden aria-labelledby="student-results-title">
+            <div class="student-election-heading">
+              <div><div class="eyebrow">OFFICIAL TALLY</div><h2 id="student-results-title">Announced results</h2></div>
+              <span class="status-pill">OFFICIAL</span>
+            </div>
+            <p id="student-results-meta" class="subtitle"></p>
+            <div id="student-results"></div>
+          </section>
+          <div class="student-home-actions">
+            <button class="button button-secondary" id="change-password-toggle" type="button">Change password</button>
+            <button class="button button-secondary" id="logout-button" type="button">Log out</button>
+          </div>
+          <form id="student-voluntary-password-form" class="student-voluntary-pw" hidden>
+            <div class="form-field"><label for="current-student-password">Current password</label><input class="form-control" id="current-student-password" name="currentPassword" type="password" autocomplete="current-password" required></div>
+            <div class="form-field"><label for="voluntary-new-password">New password</label><input class="form-control" id="voluntary-new-password" name="password" type="password" minlength="10" maxlength="128" autocomplete="new-password" required></div>
+            <div class="form-field"><label for="voluntary-confirm-password">Confirm new password</label><input class="form-control" id="voluntary-confirm-password" name="confirmation" type="password" minlength="10" maxlength="128" autocomplete="new-password" required></div>
+            <button class="button button-primary auth-submit" type="submit">Update password</button>
+          </form>
+        </section>
+        <footer class="student-footer"><span>Secure elections. Stronger student voices.</span><a href="mailto:elections@rongovarsity.ac.ke">Contact support</a></footer>
+      </section>
+      <div id="student-modal-root"></div>
+    </main>
+    <script src="/student.js"></script>
+  </body>
+</html>

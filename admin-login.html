@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#1e3a8a">
+    <title>Admin sign in | Rongo Electoral Commission</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body class="admin-login-page">
+    <main class="admin-login-shell">
+      <a class="admin-login-brand" href="/student" aria-label="Rongo University student portal">
+        <img src="/assets/logo-ru.png" alt="Rongo University">
+      </a>
+      <section class="admin-login-card">
+        <div class="eyebrow">ELECTION OFFICE</div>
+        <h1 id="admin-title">Admin sign in</h1>
+        <p id="admin-description" class="subtitle">Sign in to manage election settings and review student activity.</p>
+        <form id="admin-login-form">
+          <div class="form-field"><label for="admin-username">Username</label><input class="form-control" id="admin-username" name="username" value="admin" autocomplete="username" required></div>
+          <div class="form-field"><label for="admin-password">Password</label><div class="password-wrap"><input class="form-control" id="admin-password" name="password" type="password" autocomplete="current-password" required><button class="password-toggle" type="button" data-toggle-password="admin-password" aria-label="Show password">Show</button></div></div>
+          <button class="button button-primary auth-submit" type="submit">Sign in</button>
+        </form>
+        <form id="admin-password-form" hidden>
+          <p class="admin-password-notice">For security, replace the initial password before opening the admin dashboard.</p>
+          <div class="form-field"><label for="new-admin-password">New password</label><div class="password-wrap"><input class="form-control" id="new-admin-password" name="password" type="password" autocomplete="new-password" minlength="12" maxlength="128" required><button class="password-toggle" type="button" data-toggle-password="new-admin-password" aria-label="Show password">Show</button></div></div>
+          <div class="form-field"><label for="confirm-admin-password">Confirm new password</label><div class="password-wrap"><input class="form-control" id="confirm-admin-password" name="confirmation" type="password" autocomplete="new-password" minlength="12" maxlength="128" required><button class="password-toggle" type="button" data-toggle-password="confirm-admin-password" aria-label="Show password">Show</button></div></div>
+          <button class="button button-primary auth-submit" type="submit">Save new password</button>
+        </form>
+        <div id="admin-message" class="auth-message" role="status" aria-live="polite" hidden></div>
+        <footer class="student-footer"><a href="/student">Student portal</a><a href="mailto:elections@rongovarsity.ac.ke">Contact support</a></footer>
+      </section>
+    </main>
+    <script src="/admin.js"></script>
+  </body>
+</html>

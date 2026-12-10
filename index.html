@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#1e3a8a">
+    <title>Rongo Electoral Commission | Election Portal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <a class="brand" href="/" data-page="dashboard" aria-label="Rongo Electoral Commission home">
+          <img class="brand-logo" src="/assets/logo-ru.png" alt="Rongo University">
+          <span class="brand-copy"><small>ELECTORAL COMMISSION</small></span>
+        </a>
+        <div class="sidebar-label">ELECTION OFFICE</div>
+        <nav class="main-nav" aria-label="Main navigation">
+          <button class="nav-link active" data-page="dashboard"><span class="nav-icon">◫</span>Overview</button>
+          <button class="nav-link" data-page="voters"><span class="nav-icon">♙</span>Voter register<span class="nav-count" id="nav-voter-count">0</span></button>
+          <button class="nav-link" data-page="candidates"><span class="nav-icon">♧</span>Candidates</button>
+          <button class="nav-link" data-page="ballot"><span class="nav-icon">▤</span>Voting &amp; ballot</button>
+          <button class="nav-link" data-page="results"><span class="nav-icon">▥</span>Live results<span class="live-dot"></span></button>
+          <button class="nav-link" data-page="stations"><span class="nav-icon">⌖</span>Polling stations</button>
+          <button class="nav-link" data-page="audit"><span class="nav-icon">◷</span>Audit trail</button>
+        </nav>
+        <div class="sidebar-spacer"></div>
+        <div class="help-card">
+          <span class="help-icon">?</span>
+          <strong>Need a hand?</strong>
+          <p>Election day support is available for your team.</p>
+          <a href="mailto:elections@rongovarsity.ac.ke">Contact support <span>↗</span></a>
+        </div>
+        <button class="profile-button" type="button" data-action="admin-account" aria-label="Manage administrator account">
+          <span class="avatar avatar-admin">EC</span>
+          <span class="profile-copy"><strong>Election Admin</strong><small>Account &amp; security</small></span>
+          <span class="profile-menu">···</span>
+        </button>
+      </aside>
+
+      <main class="main-area">
+        <header class="topbar">
+          <button class="mobile-menu" id="mobile-menu" aria-label="Toggle navigation">☰</button>
+          <div class="breadcrumb"><span>Rongo University</span><span class="crumb-slash">/</span><strong id="breadcrumb-current">Overview</strong></div>
+          <div class="topbar-right">
+            <span class="academic-year">2026 / 2027</span>
+            <span class="topbar-divider"></span>
+            <a class="student-access-link" href="/student">Student sign in</a>
+            <button class="button button-secondary button-small" id="admin-logout" type="button">Log out</button>
+            <span class="avatar avatar-admin top-avatar">EC</span>
+          </div>
+        </header>
+        <div id="app-content" class="page-content"></div>
+        <footer class="page-footer"><span>© 2026 Rongo University Student Association</span><span>Secure elections. Stronger student voices.</span></footer>
+      </main>
+    </div>
+    <div id="modal-root"></div>
+    <div id="toast-root" class="toast-root" aria-live="polite"></div>
+    <script src="/dashboard.js"></script>
+  </body>
+</html>
