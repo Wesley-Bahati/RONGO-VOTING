@@ -39,15 +39,15 @@ function requireSameOrigin(req, res, next) {
   next();
 }
 
-function requireAdminSession(req, res, next) {
-  const admin = currentAdmin(req);
+async function requireAdminSession(req, res, next) {
+  const admin = await currentAdmin(req);
   if (!admin) return res.status(401).json({ error: "Admin sign-in is required." });
   req.admin = admin;
   next();
 }
 
-function requireAdmin(req, res, next) {
-  const admin = currentAdmin(req);
+async function requireAdmin(req, res, next) {
+  const admin = await currentAdmin(req);
   if (!admin) return res.status(401).json({ error: "Admin sign-in is required." });
   if (admin.mustChangePassword) {
     return res.status(403).json({ error: "Change the initial admin password before continuing." });
@@ -56,21 +56,25 @@ function requireAdmin(req, res, next) {
   next();
 }
 
-function requireStudentSession(req, res, next) {
-  const student = currentStudent(req);
+async function requireStudentSession(req, res, next) {
+  const student = await currentStudent(req);
   if (!student) return res.status(401).json({ error: "Student sign-in is required." });
   req.student = student;
   next();
 }
 
-function requireStudent(req, res, next) {
-  requireStudentSession(req, res, error => {
-    if (error) return next(error);
-    if (req.student.mustChangePassword) {
+async function requireStudent(req, res, next) {
+  try {
+    const student = await currentStudent(req);
+    if (!student) return res.status(401).json({ error: "Student sign-in is required." });
+    if (student.mustChangePassword) {
       return res.status(403).json({ error: "Change your initial password before continuing." });
     }
+    req.student = student;
     next();
-  });
+  } catch (error) {
+    next(error);
+  }
 }
 
 module.exports = {

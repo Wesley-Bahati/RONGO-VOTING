@@ -34,6 +34,8 @@ legacyDb.prepare("INSERT INTO student_accounts VALUES (?, ?, ?, ?)")
 legacyDb.close();
 process.env.DATA_DIR = dataDir;
 process.env.SESSION_SECRET = crypto.randomBytes(32).toString("hex");
+delete process.env.DATABASE_URL;
+delete process.env.POSTGRES_URL;
 
 const requestFetch = global.fetch.bind(global);
 

@@ -43,29 +43,32 @@ function clearSessionCookie(req, res, cookieName = SESSION_COOKIE) {
   res.setHeader("Set-Cookie", `${cookieName}=; HttpOnly; SameSite=Strict; Path=/; Max-Age=0${secure}`);
 }
 
-function createSession(studentId, req, res) {
+async function createSession(studentId, req, res) {
   const token = crypto.randomBytes(32).toString("base64url");
   const tokenHash = crypto.createHash("sha256").update(token).digest("hex");
   const expiresAt = Date.now() + SESSION_TTL_MS;
-  db.prepare("INSERT INTO student_sessions (token_hash, student_id, expires_at) VALUES (?, ?, ?)")
-    .run(tokenHash, studentId, expiresAt);
+  await db.query(
+    "INSERT INTO student_sessions (token_hash, student_id, expires_at) VALUES ($1, $2, $3)",
+    [tokenHash, studentId, expiresAt]
+  );
   setSessionCookie(req, res, token);
 }
 
-function currentStudent(req) {
+async function currentStudent(req) {
   const token = cookieToken(req);
   if (!token) return null;
   const tokenHash = crypto.createHash("sha256").update(token).digest("hex");
-  const session = db.prepare(`
+  const result = await db.query(`
     SELECT v.student_id AS id, v.name, v.email, v.school AS faculty, v.year, a.must_change_password, s.expires_at
     FROM student_sessions s
     JOIN voters v ON v.student_id = s.student_id
     JOIN student_accounts a ON a.student_id = v.student_id
-    WHERE s.token_hash = ? AND v.active = 1
-  `).get(tokenHash);
+    WHERE s.token_hash = $1 AND v.active = ${db.isPostgres ? "TRUE" : "1"}
+  `, [tokenHash]);
+  const session = result.rows[0];
   if (!session) return null;
   if (session.expires_at < Date.now()) {
-    db.prepare("DELETE FROM student_sessions WHERE token_hash = ?").run(tokenHash);
+    await db.query("DELETE FROM student_sessions WHERE token_hash = $1", [tokenHash]);
     return null;
   }
   return {
@@ -78,35 +81,43 @@ function currentStudent(req) {
   };
 }
 
-function createAdminSession(username, req, res) {
+async function createAdminSession(username, req, res) {
   const token = crypto.randomBytes(32).toString("base64url");
   const tokenHash = crypto.createHash("sha256").update(token).digest("hex");
   const expiresAt = Date.now() + ADMIN_SESSION_TTL_MS;
-  db.prepare("INSERT INTO admin_sessions (token_hash, username, expires_at) VALUES (?, ?, ?)")
-    .run(tokenHash, username, expiresAt);
+  await db.query(
+    "INSERT INTO admin_sessions (token_hash, username, expires_at) VALUES ($1, $2, $3)",
+    [tokenHash, username, expiresAt]
+  );
   setSessionCookie(req, res, token, ADMIN_SESSION_COOKIE, ADMIN_SESSION_TTL_MS);
 }
 
-function currentAdmin(req) {
+async function currentAdmin(req) {
   const token = cookieToken(req, ADMIN_SESSION_COOKIE);
   if (!token) return null;
   const tokenHash = crypto.createHash("sha256").update(token).digest("hex");
-  const session = db.prepare(`
+  const result = await db.query(`
     SELECT a.username, a.must_change_password, s.expires_at
     FROM admin_sessions s
     JOIN admin_accounts a ON a.username = s.username
-    WHERE s.token_hash = ?
-  `).get(tokenHash);
+    WHERE s.token_hash = $1
+  `, [tokenHash]);
+  const session = result.rows[0];
   if (!session) return null;
   if (session.expires_at < Date.now()) {
-    db.prepare("DELETE FROM admin_sessions WHERE token_hash = ?").run(tokenHash);
+    await db.query("DELETE FROM admin_sessions WHERE token_hash = $1", [tokenHash]);
     return null;
   }
   return { username: session.username, mustChangePassword: Boolean(session.must_change_password), tokenHash };
 }
 
-function safeUser(studentId) {
-  return db.prepare("SELECT student_id AS id, name, email, school AS faculty, year FROM voters WHERE student_id = ? AND active = 1").get(studentId);
+async function safeUser(studentId) {
+  const result = await db.query(
+    `SELECT student_id AS id, name, email, school AS faculty, year
+     FROM voters WHERE student_id = $1 AND active = ${db.isPostgres ? "TRUE" : "1"}`,
+    [studentId]
+  );
+  return result.rows[0];
 }
 
 module.exports = {

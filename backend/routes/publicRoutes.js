@@ -25,16 +25,16 @@ const ADMIN_PAGE_ROUTES = [
 
 const router = express.Router();
 
-router.get("/api/health", (req, res) => {
+router.get("/api/health", async (req, res) => {
   try {
-    const voterCount = db.prepare("SELECT COUNT(*) AS count FROM voters WHERE active = 1").get().count;
-    const config = currentElectionState();
+    const voterResult = await db.query(`SELECT COUNT(*) AS count FROM voters WHERE active = ${db.isPostgres ? "TRUE" : "1"}`);
+    const config = await currentElectionState();
     res.json({
       status: "ok",
       database: "connected",
       electionName: config.electionName,
       electionOpen: Boolean(config.electionOpen),
-      activeVoters: voterCount,
+      activeVoters: Number(voterResult.rows[0].count),
       timestamp: new Date().toISOString()
     });
   } catch (error) {
@@ -42,8 +42,8 @@ router.get("/api/health", (req, res) => {
   }
 });
 
-router.get("/api/election/public", (req, res) => {
-  const config = currentElectionState();
+router.get("/api/election/public", async (req, res) => {
+  const config = await currentElectionState();
   const payload = {
     electionName: config.electionName,
     electionDate: config.electionDate,
@@ -53,7 +53,7 @@ router.get("/api/election/public", (req, res) => {
     positions: config.positions
   };
   if (config.resultsAnnounced && !config.electionOpen) {
-    payload.results = computeResults(config);
+    payload.results = await computeResults(config);
   }
   res.json(payload);
 });
@@ -72,8 +72,8 @@ router.get("/admin.js", (req, res) => res.sendFile(path.join(ROOT_DIR, "admin.js
 router.get("/app.js", (req, res) => res.sendFile(path.join(ROOT_DIR, "app.js")));
 router.get("/index.html", (req, res) => res.redirect(301, "/"));
 
-router.get(ADMIN_PAGE_ROUTES, (req, res) => {
-  const admin = currentAdmin(req);
+router.get(ADMIN_PAGE_ROUTES, async (req, res) => {
+  const admin = await currentAdmin(req);
   if (!admin) return res.redirect(302, "/admin/login");
   if (admin.mustChangePassword) return res.redirect(302, "/admin/login?change=1");
   res.sendFile(path.join(ROOT_DIR, "index.html"));

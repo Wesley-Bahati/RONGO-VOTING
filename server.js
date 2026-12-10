@@ -1,3 +1,5 @@
+const path = require("node:path");
+require("dotenv").config({ path: path.join(__dirname, ".env.local") });
 require("dotenv").config();
 
 const { PORT } = require("./backend/config");
@@ -9,8 +11,8 @@ if (require.main === module) {
   });
 
   const shutdown = () => {
-    server.close(() => {
-      db.close();
+    server.close(async () => {
+      await db.close();
       process.exit(0);
     });
   };

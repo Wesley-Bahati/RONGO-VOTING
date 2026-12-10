@@ -2,7 +2,7 @@ const path = require("node:path");
 
 const ROOT_DIR = path.resolve(__dirname, "..");
 const PORT = Number(process.env.PORT || 3000);
-const DATA_DIR = process.env.DATA_DIR || path.join(ROOT_DIR, "data");
+const DATA_DIR = process.env.DATA_DIR || (process.env.VERCEL ? "/tmp/rongo-election" : path.join(ROOT_DIR, "data"));
 const SESSION_SECRET = process.env.SESSION_SECRET;
 
 if (!SESSION_SECRET || SESSION_SECRET.length < 32) {

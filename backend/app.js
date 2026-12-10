@@ -1,6 +1,6 @@
 const express = require("express");
 const helmet = require("helmet");
-const { db } = require("./db");
+const { db, ready } = require("./db");
 const adminRoutes = require("./routes/adminRoutes");
 const studentRoutes = require("./routes/studentRoutes");
 const publicRoutes = require("./routes/publicRoutes");
@@ -26,6 +26,15 @@ app.use(helmet({
 }));
 
 app.use(express.json({ limit: "4mb" }));
+
+app.use(async (req, res, next) => {
+  try {
+    await ready;
+    next();
+  } catch (error) {
+    next(error);
+  }
+});
 
 app.use("/api/admin", adminRoutes);
 app.use("/api/student", studentRoutes);
